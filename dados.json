@@ -1,0 +1,124 @@
+{
+  "colaboradores": [
+    {
+      "id": 1,
+      "codigoAcesso": "EDU01",
+      "nome": "Eduardo",
+      "atividades": [
+        {
+          "id": 101,
+          "titulo": "Averiguar apontamento de atividades no sistema"
+        },
+        {
+          "id": 102,
+          "titulo": "Finalizar atividades no sistema"
+        },
+        {
+          "id": 103,
+          "titulo": "Gerar romaneio de cargas"
+        },
+        {
+          "id": 104,
+          "titulo": "Analisar notas pendentes"
+        },
+        {
+          "id": 105,
+          "titulo": "Giro de estoque"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "codigoAcesso": "MAT02",
+      "nome": "Matheus",
+      "atividades": [
+        {
+          "id": 201,
+          "titulo": "Analisar pendencia de fornecedores"
+        },
+        {
+          "id": 202,
+          "titulo": "Solucionar rejeição de cargas"
+        },
+        {
+          "id": 203,
+          "titulo": "Finalizar apontamentos de atividades atrasadas"
+        },
+        {
+          "id": 204,
+          "titulo": "Finalizar termo de cargas"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "codigoAcesso": "DOU03",
+      "nome": "Douglas",
+      "atividades": [
+        {
+          "id": 301,
+          "titulo": "Verriifcar separação pendente"
+        },
+        {
+          "id": 302,
+          "titulo": "Acompanhar inventario"
+        },
+        {
+          "id": 303,
+          "titulo": "Monitorar stage in"
+        },
+        {
+          "id": 304,
+          "titulo": "Finalizar lotes pendentes"
+        }
+      ]
+    }
+  ],
+  "apontamentosDiarios": [
+    {
+      "id": 1,
+      "data": "2026-12-04",
+      "colaboradorId": 1,
+      "atividadeId": 101,
+      "status": "executada",
+      "observacao": "",
+      "marcadoEm": "22:26"
+    },
+    {
+      "id": 2,
+      "data": "2026-12-04",
+      "colaboradorId": 1,
+      "atividadeId": 102,
+      "status": "executada",
+      "observacao": "",
+      "marcadoEm": "23:23"
+    },
+    {
+      "id": 3,
+      "data": "2026-12-04",
+      "colaboradorId": 1,
+      "atividadeId": 103,
+      "status": "parcialmente_executada",
+      "observacao": "",
+      "marcadoEm": "23:22"
+    },
+    {
+      "id": 4,
+      "data": "2026-12-04",
+      "colaboradorId": 1,
+      "atividadeId": 104,
+      "status": "nao_executada",
+      "observacao": "",
+      "marcadoEm": null
+    },
+    {
+      "id": 5,
+      "data": "2026-12-04",
+      "colaboradorId": 1,
+      "atividadeId": 105,
+      "status": "executada",
+      "observacao": "",
+      "marcadoEm": "23:22"
+    }
+  ]
+}
