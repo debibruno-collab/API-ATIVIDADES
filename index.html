@@ -506,6 +506,7 @@
         <p>Digite a senha gerencial para consultar indicadores, justificativas e histórico de 30 dias da equipe.</p>
         <div class="login-row">
           <input type="password" id="input-senha-gestor" placeholder="Senha gerencial" onkeydown="if(event.key==='Enter') loginGestor()" />
+         <button type="button" class="btn btn-sm" onclick="alternarSenhaGestor(this)">Mostrar</button>
           <button type="button" class="btn btn-primary" onclick="loginGestor()">Acessar</button>
         </div>
         <div class="erro" id="gestor-erro"></div>
@@ -519,6 +520,8 @@
           </div>
           <div class="topbar-controls">
             <input type="date" id="gestor-data" onchange="aoMudarDataGestor()" />
+           <span style="font-size:11.5px; color:#bae6fd;">até</span>
+<input type="date" id="gestor-data-fim" />
             <button type="button" class="cal-trigger" onclick="alternarCalendario('cal-pop-gestor', 'gestor-data')">
               <span>📅</span> <span id="cal-label-gestor">Calendário</span>
             </button>
@@ -1066,7 +1069,12 @@
     function imprimirRelatorioColaborador() {
       if (!dadosColabCache) return;
       const d = dadosColabCache;
-      const linhasAtv = d.checklist.map(item => `
+     const dataEscolhida = document.getElementById('colab-data')?.value || '';
+const atividadesFiltradas = (d.checklist || []).filter(item => {
+  const dataItem = item.data || d.data || '';
+  return !dataEscolhida || !dataItem || dataItem === dataEscolhida;
+});
+      const linhasAtv = atividadesFiltradas.map(item => `
         <tr>
           <td>${item.titulo}</td>
           <td>${LABEL_STATUS[item.status]}</td>
@@ -1074,8 +1082,11 @@
           <td>${item.marcadoEm || '—'}</td>
         </tr>
       `).join('');
-
-      const linhas30 = d.historico30Dias.map(h => `
+const historicoFiltrado = (d.historico30Dias || []).filter(h => {
+  const dataHist = h.data || '';
+  return !dataEscolhida || !dataHist || dataHist <= dataEscolhida;
+});
+      const linhas30 = historicoFiltrado.map(h => `
         <tr>
           <td>${brData(h.data)}</td>
           <td>${h.executadas}</td>
@@ -1119,6 +1130,12 @@
     }
 
     function imprimirRelatorioGerencial() {
+     const dataInicio = document.getElementById('gestor-data')?.value || '';
+const dataFim = document.getElementById('gestor-data-fim')?.value || dataInicio;
+if (dataInicio && dataFim && dataInicio > dataFim) {
+  alert('A data inicial não pode ser maior que a data final.');
+  return;
+}
       if (!dadosGestorCache) return;
       const g = dadosGestorCache;
       const filtroSt = document.getElementById('gestor-filtro-status').value;
@@ -1138,6 +1155,9 @@
       g.colaboradores.forEach(c => {
         c.checklist.forEach(atv => {
           if (filtroSt !== 'todos' && atv.status !== filtroSt) return;
+         const dataAtv = atv.data || g.data || '';
+if (dataInicio && dataAtv && dataAtv < dataInicio) return;
+if (dataFim && dataAtv && dataAtv > dataFim) return;
           linhasDetalhe.push(`
             <tr>
               <td><strong>${c.colaborador}</strong></td>
@@ -1175,6 +1195,13 @@
       `;
       window.print();
     }
+   function alternarSenhaGestor(btn) {
+  const campo = document.getElementById('input-senha-gestor');
+  if (!campo) return;
+  const estaOculta = campo.type === 'password';
+  campo.type = estaOculta ? 'text' : 'password';
+  btn.textContent = estaOculta ? 'Ocultar' : 'Mostrar';
+}
   </script>
 </body>
 </html>
